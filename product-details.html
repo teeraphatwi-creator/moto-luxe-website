@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ข้อมูลเชิงลึกและสเปกของรถจักรยานยนต์คัสตอมระดับพรีเมียม">
+    <meta name="theme-color" content="#050505">
+    <title>Loading... | Moto Luxe</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* Restrained color system & Variables */
+        :root {
+            --c-bg: #050505;
+            --c-bg-alt: #0a0a0a;
+            --c-text: #F4F4F5;
+            --c-muted: #A1A1AA;
+            --c-accent: #b91c1c;
+            
+            --f-display: 'Oswald', sans-serif;
+            --f-body: 'Prompt', sans-serif;
+        }
+
+        /* Base Reset */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--c-bg); color: var(--c-text);
+            font-family: var(--f-body); line-height: 1.6;
+            -webkit-font-smoothing: antialiased; overflow-x: hidden;
+        }
+
+        /* Texture Overlay for Depth */
+        body::before {
+            content: ''; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background-image: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="0.03"/%3E%3C/svg%3E');
+            pointer-events: none; z-index: 9999;
+        }
+
+        h1, h2, h3, h4, .big-number { font-family: var(--f-display); text-transform: uppercase; letter-spacing: 2px; line-height: 1.1; }
+        h1 { font-size: clamp(3rem, 8vw, 6rem); margin-bottom: 0.5rem; text-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+        h2 { font-size: clamp(2rem, 4vw, 3.5rem); margin-bottom: 2rem; }
+        p { color: var(--c-muted); font-size: clamp(1rem, 1.2vw, 1.125rem); }
+
+        .container { width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 5%; }
+        section { padding: 6rem 0; position: relative; }
+        
+        /* Navigation */
+        header {
+            padding: 1.5rem 5%; display: flex; justify-content: space-between; align-items: center;
+            position: fixed; width: 100%; z-index: 100; transition: all 0.4s ease;
+        }
+        header.scrolled {
+            padding: 1rem 5%; background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .back-link {
+            color: var(--c-muted); text-decoration: none; font-family: var(--f-display);
+            text-transform: uppercase; letter-spacing: 2px; font-size: 1rem;
+            display: flex; align-items: center; gap: 0.5rem; transition: color 0.3s ease;
+        }
+        .back-link:hover { color: var(--c-text); }
+        .logo { font-family: var(--f-display); font-size: 1.5rem; font-weight: 700; color: var(--c-text); text-decoration: none; letter-spacing: 4px; }
+
+        /* Button */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            background: rgba(255,255,255,0.03); color: var(--c-text);
+            font-family: var(--f-display); font-size: 1.25rem; padding: 1rem 3rem;
+            text-decoration: none; text-transform: uppercase; letter-spacing: 2px;
+            border: 1px solid rgba(255,255,255,0.2); cursor: pointer; position: relative; overflow: hidden;
+            transition: all 0.4s ease; backdrop-filter: blur(4px);
+        }
+        .btn::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 0%;
+            background: var(--c-accent); transition: height 0.4s cubic-bezier(0.19, 1, 0.22, 1); z-index: -1;
+        }
+        .btn:hover { border-color: var(--c-accent); transform: translateY(-3px); }
+        .btn:hover::after { height: 100%; }
+
+        /* Product Hero */
+        .product-hero { height: 80vh; display: flex; align-items: flex-end; padding-bottom: 4rem; position: relative; overflow: hidden; }
+        .hero-img {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; object-position: center; z-index: 0;
+            filter: brightness(0.5); will-change: transform;
+        }
+        .hero-content { position: relative; z-index: 2; width: 100%; display: flex; justify-content: space-between; align-items: flex-end; }
+        .price-tag { color: var(--c-accent); font-family: var(--f-display); font-size: 2rem; font-weight: 700; letter-spacing: 2px; }
+
+        /* Specs Grid */
+        .specs-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
+            padding: 4rem 5%; border-bottom: 1px solid rgba(255,255,255,0.05); background: var(--c-bg-alt);
+        }
+        .spec-item { display: flex; flex-direction: column; }
+        .big-number { font-size: clamp(2.5rem, 4vw, 4rem); color: var(--c-text); line-height: 1; margin-bottom: 0.5rem; }
+        .spec-label { color: var(--c-muted); font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; }
+
+        /* Editorial Gallery Layout */
+        .editorial-section { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .editorial-section.reverse { direction: rtl; }
+        .editorial-section.reverse > * { direction: ltr; }
+        
+        .img-wrap { width: 100%; aspect-ratio: 4/5; overflow: hidden; background: #111; }
+        .img-wrap img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.1); transition: filter 0.5s ease, transform 0.8s ease; }
+        .img-wrap:hover img { filter: grayscale(0%); transform: scale(1.05); }
+
+        .text-wrap { padding: 2rem 0; }
+        .text-wrap h3 { font-size: 2rem; margin-bottom: 1.5rem; color: var(--c-text); }
+
+        /* Footer / CTA Area */
+        .cta-section { text-align: center; padding: 10rem 0; background: linear-gradient(0deg, #050505 0%, #0a0a0a 100%); }
+
+        /* Animation Classes */
+        .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.19, 1, 0.22, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .delay-1 { transition-delay: 0.1s; }
+
+        /* Mobile Layout */
+        .mobile-sticky-cta { display: none; }
+        @media (max-width: 900px) {
+            .hero-content { flex-direction: column; align-items: flex-start; gap: 1rem; }
+            .hero-content .btn { display: none; }
+            .specs-grid { grid-template-columns: repeat(2, 1fr); gap: 3rem 2rem; }
+            .editorial-section { grid-template-columns: 1fr; gap: 2rem; }
+            .mobile-sticky-cta {
+                display: flex; position: fixed; bottom: 0; left: 0; width: 100%;
+                background-color: var(--c-accent); padding: 1.25rem; justify-content: center;
+                align-items: center; text-decoration: none; color: #fff;
+                font-family: var(--f-display); text-transform: uppercase; letter-spacing: 2px;
+                font-size: 1.2rem; z-index: 100; box-shadow: 0 -10px 30px rgba(0,0,0,0.8);
+            }
+            body { padding-bottom: 4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <a href="index.html" class="back-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            Collection
+        </a>
+        <a href="index.html" class="logo">MOTO LUXE</a>
+    </header>
+
+    <main>
+        <section class="product-hero">
+            <img src="" alt="" class="hero-img" id="heroImg">
+            <div class="container hero-content">
+                <div>
+                    <h1 class="reveal" id="bikeTitle">Loading...</h1>
+                    <p class="reveal delay-1" id="bikeTagline" style="max-width: 500px; color: #ddd;"></p>
+                </div>
+                <div class="reveal delay-1" style="text-align: right;">
+                    <div class="price-tag" id="bikePrice">฿0</div>
+                    <p style="margin-bottom: 1rem; font-size: 0.9rem;">*ราคาเริ่มต้น ยังไม่รวมภาษีและออปชั่นเสริม</p>
+                    <a href="#book" class="btn">Reserve Now</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="specs-grid" id="specsGrid"></div>
+
+        <section class="container" id="editorialContainer" style="padding-top: 8rem;"></section>
+
+        <section class="cta-section" id="book">
+            <div class="container">
+                <h2>Own the Shadows</h2>
+                <p style="margin: 0 auto 3rem auto; max-width: 600px;">เตรียมพร้อมสัมผัสขุมพลังด้วยตัวคุณเอง ลงทะเบียนเพื่อรับสิทธิ์ Private Viewing และทดลองขับกับทีมผู้เชี่ยวชาญของเรา</p>
+                <a href="index.html#booking" class="btn">Request a Test Ride</a>
+            </div>
+        </section>
+    </main>
+
+    <a href="index.html#booking" class="mobile-sticky-cta">Reserve Now</a>
+
+    <script>
+        // 1. ฐานข้อมูลรถทุกลำ (บีบอัดสเปกและความพรีเมียมไว้ที่นี่)
+        const bikeDatabase = {
+            phantom: {
+                title: "Phantom GT",
+                tagline: "ศาสตร์แห่งความมืดที่ผสานเข้ากับขุมพลังระดับ 1200cc ออกแบบมาเพื่อผู้ที่หลงใหลในความสมบูรณ์แบบ",
+                price: "฿850,000",
+                heroImg: "https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?auto=format&fit=crop&q=80&w=2070",
+                specs: { cc: "1200", hp: "145", torque: "110", weight: "195" },
+                features: [
+                    { title: "Heart of Darkness", desc: "ขุมพลัง V-Twin 1200cc ที่ถูกปรับจูนด้วยมือ ทุกชิ้นส่วนประกอบขึ้นด้วยความแม่นยำระดับไมครอน ให้แรงบิดมหาศาลตั้งแต่รอบต่ำ พร้อมเสียงคำรามที่เป็นเอกลักษณ์", img: "https://images.unsplash.com/photo-1558981408-db0ecd8a1ee4?auto=format&fit=crop&q=80&w=1000" },
+                    { title: "Aerospace Grade Frame", desc: "เฟรมรถผลิตจากอลูมิเนียมเกรดอากาศยาน ให้น้ำหนักที่เบาหวิวแต่แข็งแกร่งทนทานต่อแรงบิดสูงสุด ช่วยให้การควบคุมรถคมกริบดั่งใบมีด", img: "https://images.unsplash.com/photo-1558980394-4c7c9299fe96?auto=format&fit=crop&q=80&w=1000" }
+                ]
+            },
+            nighthawk: {
+                title: "Night Hawk",
+                tagline: "พญาเหยี่ยวแห่งราตรี ขุมพลัง 4 สูบเรียงที่พร้อมจะทะยานผ่านความมืดด้วยความเร็วและการควบคุมที่เฉียบคมที่สุด",
+                price: "฿620,000",
+                heroImg: "https://images.unsplash.com/photo-1558980394-4c7c9299fe96?auto=format&fit=crop&q=80&w=2070",
+                specs: { cc: "900", hp: "110", torque: "85", weight: "180" },
+                features: [
+                    { title: "Inline-4 Screamer", desc: "เครื่องยนต์ 4 สูบเรียง 900cc ตอบสนองได้ฉับไวในทุกรอบความเร็ว มอบอัตราเร่งที่ต่อเนื่องและเสียงหวีดร้องเร้าใจสไตล์สปอร์ตคลาสสิก", img: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&q=80&w=1000" },
+                    { title: "Aggressive Riding Position", desc: "ท่านั่งแบบสปอร์ตคาเฟ่เรสเซอร์ (Sport Cafe Racer) ที่ผ่านการคำนวณตามสรีรศาสตร์ เพื่อการควบคุมรถที่กระชับและลู่ลมอย่างสมบูรณ์แบบ", img: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&q=80&w=1000" }
+                ]
+            },
+            cruiserx: {
+                title: "Cruiser X",
+                tagline: "ราชาแห่งการเดินทางไกล เครื่องยนต์บ็อกเซอร์ขนาดมหึมาที่มอบความนุ่มนวล ทรงพลัง และความเสถียรสูงสุดบนทุกเส้นทาง",
+                price: "฿1,150,000",
+                heroImg: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&q=80&w=2070",
+                specs: { cc: "1800", hp: "160", torque: "158", weight: "245" },
+                features: [
+                    { title: "Massive Boxer Power", desc: "เครื่องยนต์ Boxer 1800cc สองสูบนอนยันที่เป็นตำนาน มอบแรงบิดมหาศาลในรอบต่ำ ช่วยให้การเดินทางไกลผ่อนคลายแต่พร้อมเร่งแซงได้ทันที", img: "https://images.unsplash.com/photo-1614165936126-2ed18e471b3b?auto=format&fit=crop&q=80&w=1000" },
+                    { title: "Supreme Suspension", desc: "ระบบช่วงล่างแบบถุงลมปรับระดับอัตโนมัติ ซับแรงกระแทกจากพื้นผิวถนนได้อย่างเนียนกริบ มอบความรู้สึกพรีเมียมราวกับลอยอยู่เหนือเส้นทาง", img: "https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?auto=format&fit=crop&q=80&w=1000" }
+                ]
+            }
+        };
+
+        // 2. ระบบดึงข้อมูลจาก URL Link (ตัวเชื่อมหน้า)
+        const urlParams = new URLSearchParams(window.location.search);
+        let currentModel = urlParams.get('model') || 'phantom';
+
+        // ป้องกัน Error หากผู้ใช้พิมพ์ URL มั่ว ระบบจะส่งกลับไปหน้า Phantom
+        if (!bikeDatabase[currentModel]) currentModel = 'phantom';
+
+        const bike = bikeDatabase[currentModel];
+
+        // 3. ยัดข้อมูล (Render) ลงบนหน้าเว็บแบบไดนามิก
+        document.title = `${bike.title} | Moto Luxe`;
+        document.getElementById('heroImg').src = bike.heroImg;
+        document.getElementById('heroImg').alt = bike.title;
+        document.getElementById('bikeTitle').textContent = bike.title;
+        document.getElementById('bikeTagline').textContent = bike.tagline;
+        document.getElementById('bikePrice').textContent = bike.price;
+
+        // เรนเดอร์สเปกตัวเลขใหญ่
+        document.getElementById('specsGrid').innerHTML = `
+            <div class="spec-item reveal">
+                <span class="big-number">${bike.specs.cc}<span style="font-size: 0.5em;">cc</span></span>
+                <span class="spec-label">Engine Capacity</span>
+            </div>
+            <div class="spec-item reveal delay-1">
+                <span class="big-number">${bike.specs.hp}<span style="font-size: 0.5em;">hp</span></span>
+                <span class="spec-label">Max Power</span>
+            </div>
+            <div class="spec-item reveal">
+                <span class="big-number">${bike.specs.torque}<span style="font-size: 0.5em;">nm</span></span>
+                <span class="spec-label">Peak Torque</span>
+            </div>
+            <div class="spec-item reveal delay-1">
+                <span class="big-number">${bike.specs.weight}<span style="font-size: 0.5em;">kg</span></span>
+                <span class="spec-label">Dry Weight</span>
+            </div>
+        `;
+
+        // เรนเดอร์ฟีเจอร์เนื้อหาสลับซ้ายขวา
+        document.getElementById('editorialContainer').innerHTML = `
+            <div class="editorial-section">
+                <div class="img-wrap reveal">
+                    <img src="${bike.features[0].img}" alt="${bike.features[0].title}">
+                </div>
+                <div class="text-wrap reveal delay-1">
+                    <h3>${bike.features[0].title}</h3>
+                    <p>${bike.features[0].desc}</p>
+                </div>
+            </div>
+            <div class="editorial-section reverse" style="margin-top: 8rem;">
+                <div class="img-wrap reveal">
+                    <img src="${bike.features[1].img}" alt="${bike.features[1].title}">
+                </div>
+                <div class="text-wrap reveal delay-1">
+                    <h3>${bike.features[1].title}</h3>
+                    <p>${bike.features[1].desc}</p>
+                </div>
+            </div>
+        `;
+
+        // 4. สคริปต์แอนิเมชันเคลื่อนไหว (จะทำงานหลังดึงข้อมูลเสร็จสิ้น)
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        const heroImg = document.getElementById('heroImg');
+        window.addEventListener('scroll', () => {
+            heroImg.style.transform = `translateY(${window.scrollY * 0.3}px)`;
+        });
+
+        // เปิดใช้งาน Scroll Reveal หลังเรนเดอร์ข้อมูลเสร็จ
+        const reveals = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target);
+            });
+        }, { threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
+
+        reveals.forEach(reveal => { revealObserver.observe(reveal); });
+    </script>
+</body>
+</html>
